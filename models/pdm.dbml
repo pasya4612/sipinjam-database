@@ -1,0 +1,58 @@
+// PostgreSQL physical model matching sql/01_schema.sql.
+Table kategori {
+  id_kategori integer [pk, increment]
+  nama_kategori varchar(50) [not null, unique]
+  deskripsi text
+}
+Table admin {
+  id_admin integer [pk, increment]
+  nama_admin varchar(50) [not null]
+  email_admin varchar(100) [not null, unique]
+  username varchar(50) [not null, unique]
+  password varchar(255) [not null]
+}
+Table anggota {
+  nrp char(10) [pk]
+  nama varchar(50) [not null]
+  jurusan varchar(50) [not null]
+  email varchar(100) [not null, unique]
+  tanggal_daftar date [not null]
+  status_aktif boolean [not null]
+}
+Table buku {
+  isbn varchar(17) [pk]
+  judul varchar(150) [not null]
+  penulis varchar(100) [not null]
+  tahun_terbit integer [not null]
+  stok integer [not null]
+  waktu_update_stok timestamptz [not null]
+  keterangan_update text [not null]
+}
+Table kategori_buku {
+  kategori_id_kategori integer [not null, ref: > kategori.id_kategori]
+  buku_isbn varchar(17) [not null, ref: > buku.isbn]
+  indexes {
+    (kategori_id_kategori, buku_isbn) [pk]
+  }
+}
+Table peminjaman {
+  id_pinjam integer [pk, increment]
+  tanggal_pinjam date [not null]
+  tanggal_batas_kembali date [not null]
+  tanggal_kembali_aktual date
+  status_pinjam varchar(20) [not null]
+  buku_isbn varchar(17) [not null, ref: > buku.isbn]
+  anggota_nrp char(10) [not null, ref: > anggota.nrp]
+  admin_id_admin integer [not null, ref: > admin.id_admin]
+  waktu_transaksi timestamptz [not null]
+  catatan_aksi text [not null]
+}
+Table denda {
+  id_denda integer [pk, increment]
+  jumlah_denda decimal(10,2) [not null]
+  tanggal_denda date [not null]
+  status_bayar varchar(20) [not null]
+  tanggal_bayar date
+  peminjaman_id_pinjam integer [not null, unique, ref: - peminjaman.id_pinjam]
+  admin_id_admin integer [not null, ref: > admin.id_admin]
+}

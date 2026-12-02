@@ -1,0 +1,150 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.7.0" type="device" compressed="false">
+  <diagram name="ERD" id="ERD">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1050">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="SiPinjam — ERD" style="text;html=1;fontSize=26;fontStyle=1;align=left;verticalAlign=middle;fontColor=#243A4A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1000" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Kategori" value="&lt;div style='background:#243a4a;color:white;padding:9px;font-weight:bold;text-align:center'&gt;Kategori&lt;/div&gt;&lt;div style='font-size:12px;padding:8px;text-align:center'&gt;Business entity&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7F8;strokeColor=#6D8493;verticalAlign=top;spacing=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="130" width="290" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="Buku" value="&lt;div style='background:#243a4a;color:white;padding:9px;font-weight:bold;text-align:center'&gt;Buku&lt;/div&gt;&lt;div style='font-size:12px;padding:8px;text-align:center'&gt;Business entity&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7F8;strokeColor=#6D8493;verticalAlign=top;spacing=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="440" width="290" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="Anggota" value="&lt;div style='background:#243a4a;color:white;padding:9px;font-weight:bold;text-align:center'&gt;Anggota&lt;/div&gt;&lt;div style='font-size:12px;padding:8px;text-align:center'&gt;Business entity&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7F8;strokeColor=#6D8493;verticalAlign=top;spacing=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="440" y="130" width="290" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="Peminjaman" value="&lt;div style='background:#243a4a;color:white;padding:9px;font-weight:bold;text-align:center'&gt;Peminjaman&lt;/div&gt;&lt;div style='font-size:12px;padding:8px;text-align:center'&gt;Business entity&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7F8;strokeColor=#6D8493;verticalAlign=top;spacing=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="440" y="420" width="330" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="Admin" value="&lt;div style='background:#243a4a;color:white;padding:9px;font-weight:bold;text-align:center'&gt;Admin&lt;/div&gt;&lt;div style='font-size:12px;padding:8px;text-align:center'&gt;Business entity&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7F8;strokeColor=#6D8493;verticalAlign=top;spacing=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="930" y="350" width="290" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="Denda" value="&lt;div style='background:#243a4a;color:white;padding:9px;font-weight:bold;text-align:center'&gt;Denda&lt;/div&gt;&lt;div style='font-size:12px;padding:8px;text-align:center'&gt;Business entity&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7F8;strokeColor=#6D8493;verticalAlign=top;spacing=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="930" y="660" width="330" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="r0" value="M:N • classifies" edge="1" parent="1" source="Kategori" target="Buku" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#435E72;strokeWidth=2;startArrow=none;endArrow=none;labelBackgroundColor=#FFFFFF;fontSize=12;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" value="1:N • borrows" edge="1" parent="1" source="Anggota" target="Peminjaman" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#435E72;strokeWidth=2;startArrow=none;endArrow=none;labelBackgroundColor=#FFFFFF;fontSize=12;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" value="1:N • loaned" edge="1" parent="1" source="Buku" target="Peminjaman" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#435E72;strokeWidth=2;startArrow=none;endArrow=none;labelBackgroundColor=#FFFFFF;fontSize=12;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" value="1:N • processes" edge="1" parent="1" source="Admin" target="Peminjaman" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#435E72;strokeWidth=2;startArrow=none;endArrow=none;labelBackgroundColor=#FFFFFF;fontSize=12;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" value="1:0..1 • incurs" edge="1" parent="1" source="Peminjaman" target="Denda" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#435E72;strokeWidth=2;startArrow=none;endArrow=none;labelBackgroundColor=#FFFFFF;fontSize=12;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" value="1:N • verifies" edge="1" parent="1" source="Admin" target="Denda" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#435E72;strokeWidth=2;startArrow=none;endArrow=none;labelBackgroundColor=#FFFFFF;fontSize=12;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Conceptual Data Model" id="Conceptual-Data-Model">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1050">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="SiPinjam — Conceptual Data Model" style="text;html=1;fontSize=26;fontStyle=1;align=left;verticalAlign=middle;fontColor=#243A4A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1000" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Kategori" value="&lt;div style='background:#243a4a;color:white;padding:9px;font-weight:bold;text-align:center'&gt;Kategori&lt;/div&gt;&lt;div style='padding:9px;text-align:left;line-height:1.65'&gt;id_kategori&lt;br&gt;nama_kategori&lt;br&gt;deskripsi&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7F8;strokeColor=#6D8493;verticalAlign=top;spacing=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="130" width="290" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="Buku" value="&lt;div style='background:#243a4a;color:white;padding:9px;font-weight:bold;text-align:center'&gt;Buku&lt;/div&gt;&lt;div style='padding:9px;text-align:left;line-height:1.65'&gt;isbn&lt;br&gt;judul&lt;br&gt;penulis&lt;br&gt;tahun_terbit&lt;br&gt;stok&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7F8;strokeColor=#6D8493;verticalAlign=top;spacing=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="440" width="290" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="Anggota" value="&lt;div style='background:#243a4a;color:white;padding:9px;font-weight:bold;text-align:center'&gt;Anggota&lt;/div&gt;&lt;div style='padding:9px;text-align:left;line-height:1.65'&gt;nrp&lt;br&gt;nama&lt;br&gt;jurusan&lt;br&gt;email&lt;br&gt;tanggal_daftar&lt;br&gt;status_aktif&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7F8;strokeColor=#6D8493;verticalAlign=top;spacing=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="440" y="130" width="290" height="182" as="geometry" />
+        </mxCell>
+        <mxCell id="Peminjaman" value="&lt;div style='background:#243a4a;color:white;padding:9px;font-weight:bold;text-align:center'&gt;Peminjaman&lt;/div&gt;&lt;div style='padding:9px;text-align:left;line-height:1.65'&gt;id_pinjam&lt;br&gt;tanggal_pinjam&lt;br&gt;tanggal_batas_kembali&lt;br&gt;tanggal_kembali_aktual&lt;br&gt;status_pinjam&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7F8;strokeColor=#6D8493;verticalAlign=top;spacing=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="440" y="420" width="330" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="Admin" value="&lt;div style='background:#243a4a;color:white;padding:9px;font-weight:bold;text-align:center'&gt;Admin&lt;/div&gt;&lt;div style='padding:9px;text-align:left;line-height:1.65'&gt;id_admin&lt;br&gt;nama_admin&lt;br&gt;email_admin&lt;br&gt;username&lt;br&gt;password&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7F8;strokeColor=#6D8493;verticalAlign=top;spacing=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="930" y="350" width="290" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="Denda" value="&lt;div style='background:#243a4a;color:white;padding:9px;font-weight:bold;text-align:center'&gt;Denda&lt;/div&gt;&lt;div style='padding:9px;text-align:left;line-height:1.65'&gt;id_denda&lt;br&gt;jumlah_denda&lt;br&gt;tanggal_denda&lt;br&gt;status_bayar&lt;br&gt;tanggal_bayar&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7F8;strokeColor=#6D8493;verticalAlign=top;spacing=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="930" y="660" width="330" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="r0" value="M:N • classifies" edge="1" parent="1" source="Kategori" target="Buku" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#435E72;strokeWidth=2;startArrow=none;endArrow=none;labelBackgroundColor=#FFFFFF;fontSize=12;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" value="1:N • borrows" edge="1" parent="1" source="Anggota" target="Peminjaman" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#435E72;strokeWidth=2;startArrow=none;endArrow=none;labelBackgroundColor=#FFFFFF;fontSize=12;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" value="1:N • loaned" edge="1" parent="1" source="Buku" target="Peminjaman" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#435E72;strokeWidth=2;startArrow=none;endArrow=none;labelBackgroundColor=#FFFFFF;fontSize=12;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" value="1:N • processes" edge="1" parent="1" source="Admin" target="Peminjaman" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#435E72;strokeWidth=2;startArrow=none;endArrow=none;labelBackgroundColor=#FFFFFF;fontSize=12;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" value="1:0..1 • incurs" edge="1" parent="1" source="Peminjaman" target="Denda" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#435E72;strokeWidth=2;startArrow=none;endArrow=none;labelBackgroundColor=#FFFFFF;fontSize=12;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" value="1:N • verifies" edge="1" parent="1" source="Admin" target="Denda" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#435E72;strokeWidth=2;startArrow=none;endArrow=none;labelBackgroundColor=#FFFFFF;fontSize=12;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Physical Data Model" id="Physical-Data-Model">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1050">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="SiPinjam — Physical Data Model" style="text;html=1;fontSize=26;fontStyle=1;align=left;verticalAlign=middle;fontColor=#243A4A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1000" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="kategori" value="&lt;div style='background:#243a4a;color:white;padding:9px;font-weight:bold;text-align:center'&gt;kategori&lt;/div&gt;&lt;div style='padding:9px;text-align:left;line-height:1.65'&gt;PK id_kategori : integer&lt;br&gt;UQ nama_kategori : varchar(50)&lt;br&gt;deskripsi : text&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7F8;strokeColor=#6D8493;verticalAlign=top;spacing=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="130" width="290" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="buku" value="&lt;div style='background:#243a4a;color:white;padding:9px;font-weight:bold;text-align:center'&gt;buku&lt;/div&gt;&lt;div style='padding:9px;text-align:left;line-height:1.65'&gt;PK isbn : varchar(17)&lt;br&gt;judul : varchar(150)&lt;br&gt;penulis : varchar(100)&lt;br&gt;tahun_terbit : integer&lt;br&gt;stok : integer (&amp;gt;= 0)&lt;br&gt;waktu_update_stok : timestamptz&lt;br&gt;keterangan_update : text&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7F8;strokeColor=#6D8493;verticalAlign=top;spacing=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="610" width="290" height="204" as="geometry" />
+        </mxCell>
+        <mxCell id="kategori_buku" value="&lt;div style='background:#243a4a;color:white;padding:9px;font-weight:bold;text-align:center'&gt;kategori_buku&lt;/div&gt;&lt;div style='padding:9px;text-align:left;line-height:1.65'&gt;PK/FK kategori_id_kategori : integer&lt;br&gt;PK/FK buku_isbn : varchar(17)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7F8;strokeColor=#6D8493;verticalAlign=top;spacing=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="350" width="330" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="anggota" value="&lt;div style='background:#243a4a;color:white;padding:9px;font-weight:bold;text-align:center'&gt;anggota&lt;/div&gt;&lt;div style='padding:9px;text-align:left;line-height:1.65'&gt;PK nrp : char(10)&lt;br&gt;nama : varchar(50)&lt;br&gt;jurusan : varchar(50)&lt;br&gt;UQ email : varchar(100)&lt;br&gt;tanggal_daftar : date&lt;br&gt;status_aktif : boolean&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7F8;strokeColor=#6D8493;verticalAlign=top;spacing=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="440" y="130" width="290" height="182" as="geometry" />
+        </mxCell>
+        <mxCell id="peminjaman" value="&lt;div style='background:#243a4a;color:white;padding:9px;font-weight:bold;text-align:center'&gt;peminjaman&lt;/div&gt;&lt;div style='padding:9px;text-align:left;line-height:1.65'&gt;PK id_pinjam : integer&lt;br&gt;tanggal_pinjam : date&lt;br&gt;tanggal_batas_kembali : date&lt;br&gt;tanggal_kembali_aktual : date (nullable)&lt;br&gt;status_pinjam : varchar(20)&lt;br&gt;FK buku_isbn : varchar(17)&lt;br&gt;FK anggota_nrp : char(10)&lt;br&gt;FK admin_id_admin : integer&lt;br&gt;waktu_transaksi : timestamptz&lt;br&gt;catatan_aksi : text&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7F8;strokeColor=#6D8493;verticalAlign=top;spacing=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="440" y="420" width="330" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" value="&lt;div style='background:#243a4a;color:white;padding:9px;font-weight:bold;text-align:center'&gt;admin&lt;/div&gt;&lt;div style='padding:9px;text-align:left;line-height:1.65'&gt;PK id_admin : integer&lt;br&gt;nama_admin : varchar(50)&lt;br&gt;UQ email_admin : varchar(100)&lt;br&gt;UQ username : varchar(50)&lt;br&gt;password : varchar(255)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7F8;strokeColor=#6D8493;verticalAlign=top;spacing=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="930" y="350" width="290" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="denda" value="&lt;div style='background:#243a4a;color:white;padding:9px;font-weight:bold;text-align:center'&gt;denda&lt;/div&gt;&lt;div style='padding:9px;text-align:left;line-height:1.65'&gt;PK id_denda : integer&lt;br&gt;jumlah_denda : numeric(10,2)&lt;br&gt;tanggal_denda : date&lt;br&gt;status_bayar : varchar(20)&lt;br&gt;tanggal_bayar : date (nullable)&lt;br&gt;FK/UQ peminjaman_id_pinjam : integer&lt;br&gt;FK admin_id_admin : integer&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7F8;strokeColor=#6D8493;verticalAlign=top;spacing=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="930" y="660" width="330" height="204" as="geometry" />
+        </mxCell>
+        <mxCell id="r0" value="1:N" edge="1" parent="1" source="kategori" target="kategori_buku" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#435E72;strokeWidth=2;startArrow=none;endArrow=none;labelBackgroundColor=#FFFFFF;fontSize=12;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" value="1:N" edge="1" parent="1" source="buku" target="kategori_buku" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#435E72;strokeWidth=2;startArrow=none;endArrow=none;labelBackgroundColor=#FFFFFF;fontSize=12;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" value="1:N" edge="1" parent="1" source="buku" target="peminjaman" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#435E72;strokeWidth=2;startArrow=none;endArrow=none;labelBackgroundColor=#FFFFFF;fontSize=12;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" value="1:N" edge="1" parent="1" source="anggota" target="peminjaman" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#435E72;strokeWidth=2;startArrow=none;endArrow=none;labelBackgroundColor=#FFFFFF;fontSize=12;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" value="1:N" edge="1" parent="1" source="admin" target="peminjaman" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#435E72;strokeWidth=2;startArrow=none;endArrow=none;labelBackgroundColor=#FFFFFF;fontSize=12;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" value="1:0..1" edge="1" parent="1" source="peminjaman" target="denda" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#435E72;strokeWidth=2;startArrow=none;endArrow=none;labelBackgroundColor=#FFFFFF;fontSize=12;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r6" value="1:N" edge="1" parent="1" source="admin" target="denda" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#435E72;strokeWidth=2;startArrow=none;endArrow=none;labelBackgroundColor=#FFFFFF;fontSize=12;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

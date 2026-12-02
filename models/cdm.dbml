@@ -1,0 +1,50 @@
+// Conceptual model: entities and business relationships, before physical junction.
+Table Kategori {
+  id_kategori integer [pk]
+  nama_kategori varchar
+  deskripsi text
+}
+Table Buku {
+  isbn varchar [pk]
+  judul varchar
+  penulis varchar
+  tahun_terbit integer
+  stok integer
+}
+Table Anggota {
+  nrp varchar [pk]
+  nama varchar
+  jurusan varchar
+  email varchar
+  tanggal_daftar date
+  status_aktif boolean
+}
+Table Admin {
+  id_admin integer [pk]
+  nama_admin varchar
+  email_admin varchar
+  username varchar
+  password varchar
+}
+Table Peminjaman {
+  id_pinjam integer [pk]
+  tanggal_pinjam date
+  tanggal_batas_kembali date
+  tanggal_kembali_aktual date
+  status_pinjam varchar
+}
+Table Denda {
+  id_denda integer [pk]
+  jumlah_denda decimal
+  tanggal_denda date
+  status_bayar varchar
+  tanggal_bayar date
+}
+// Conceptual relations use entity identifiers as anchors; see editable CDM
+// on the first tab of SiPinjam.drawio for business cardinalities.
+Ref: Buku.isbn <> Kategori.id_kategori
+Ref: Anggota.nrp < Peminjaman.id_pinjam
+Ref: Buku.isbn < Peminjaman.id_pinjam
+Ref: Admin.id_admin < Peminjaman.id_pinjam
+Ref: Peminjaman.id_pinjam - Denda.id_denda
+Ref: Admin.id_admin < Denda.id_denda

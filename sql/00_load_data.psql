@@ -1,0 +1,16 @@
+-- Run from repository root using psql, after 01_schema.sql and before 02_business_rules.sql.
+\set ON_ERROR_STOP on
+BEGIN;
+\copy kategori FROM 'data/kategori.csv' WITH (FORMAT csv, HEADER true)
+\copy admin FROM 'data/admin.csv' WITH (FORMAT csv, HEADER true)
+\copy anggota FROM 'data/anggota.csv' WITH (FORMAT csv, HEADER true)
+\copy buku FROM 'data/buku.csv' WITH (FORMAT csv, HEADER true)
+\copy kategori_buku FROM 'data/kategori_buku.csv' WITH (FORMAT csv, HEADER true)
+\copy peminjaman FROM 'data/peminjaman.csv' WITH (FORMAT csv, HEADER true)
+\copy denda FROM 'data/denda.csv' WITH (FORMAT csv, HEADER true)
+SELECT setval(pg_get_serial_sequence('kategori','id_kategori'),(SELECT max(id_kategori) FROM kategori));
+SELECT setval(pg_get_serial_sequence('admin','id_admin'),(SELECT max(id_admin) FROM admin));
+SELECT setval(pg_get_serial_sequence('peminjaman','id_pinjam'),(SELECT max(id_pinjam) FROM peminjaman));
+SELECT setval(pg_get_serial_sequence('denda','id_denda'),(SELECT max(id_denda) FROM denda));
+COMMIT;
+ANALYZE;

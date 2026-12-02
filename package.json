@@ -1,0 +1,1 @@
+{"name":"sipinjam-database","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node tests/database.test.mjs"},"devDependencies":{"@electric-sql/pglite":"0.6.1"}}
