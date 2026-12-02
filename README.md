@@ -1,6 +1,6 @@
 # SiPinjam — Digital Library Database
 
-Reproducible PostgreSQL implementation of the Digital Library Database group project from Manajemen Basis Data (ITS, 2026).
+A PostgreSQL database for managing digital library operations, developed from the Manajemen Basis Data project report (ITS, 2026).
 
 **Skills:** SQL · PostgreSQL · Database Normalization · Data Modeling · Stored Procedures · Triggers · Query Optimization
 
@@ -8,7 +8,13 @@ Reproducible PostgreSQL implementation of the Digital Library Database group pro
 
 SiPinjam manages library catalogues, categories, registered members, administrators, loans and overdue fines. The seven-table model uses relational constraints and a many-to-many junction; the business rules are enforced using database routines and triggers.
 
-This is a **reconstruction from the final group report**, not the original submitted source. All supplied data are synthetic (no real students, administrators, passwords or production records).
+The implementation follows the final project report, with editable models and reproducible SQL. All demonstration records are synthetic.
+
+## Design and analysis
+
+The schema is normalized to third normal form (3NF). A junction table resolves the many-to-many relationship between books and categories. Loans connect members, books and administrators; an overdue loan can produce at most one fine. Stored procedures and triggers maintain stock, loan status and fine records.
+
+Five query scenarios cover active member loans, title search, outstanding fines, date-range filtering and books by category. Composite B-tree, GIN trigram and date indexes are evaluated using `EXPLAIN ANALYZE`; the existing junction primary key serves the category query. Measured plans are available in [`docs/benchmark-results.json`](docs/benchmark-results.json).
 
 ## Repository contents
 
@@ -69,8 +75,8 @@ This uses PGlite (embedded PostgreSQL), loads all seven CSV files, compares quer
 | peminjaman | 10,000 |
 | denda | 1,736 |
 
-Regenerate deterministically with `python scripts/generate_data.py`. These are independent synthetic records, not the group's original dataset.
+Regenerate deterministically with `python scripts/generate_data.py`. These synthetic records reproduce the scale specified in the project report.
 
-## Original academic context
+## Project documentation
 
-Group assignment in Database Management at Institut Teknologi Sepuluh Nopember (ITS), 2026. Original contributions were collaborative; see the accompanying design notes for scope and methodology. This portfolio reconstruction is an educational demonstration, not a production library system.
+See [`docs/design-notes.md`](docs/design-notes.md) for report traceability, design decisions, methodology and academic attribution. This implementation is intended for educational demonstration.
